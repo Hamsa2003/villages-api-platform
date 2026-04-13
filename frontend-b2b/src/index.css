@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-surface text-slate-900 font-sans antialiased; }
+}
+@layer components {
+  .card   { @apply bg-white rounded-2xl border border-slate-200 shadow-sm; }
+  .input  { @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo/30 focus:border-indigo text-sm transition-all; }
+  .btn    { @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all disabled:opacity-50; }
+  .btn-primary   { @apply btn bg-indigo text-white hover:bg-indigo-dark; }
+  .btn-secondary { @apply btn bg-slate-100 text-slate-700 hover:bg-slate-200; }
+  .btn-danger    { @apply btn bg-rose-50 text-rose hover:bg-rose-50/80; }
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-active    { @apply badge bg-emerald-50 text-emerald; }
+  .badge-pending   { @apply badge bg-amber-50 text-amber; }
+  .badge-inactive  { @apply badge bg-slate-100 text-slate-600; }
+  .plan-free       { @apply badge bg-slate-100 text-slate-600; }
+  .plan-premium    { @apply badge bg-indigo-50 text-indigo; }
+  .plan-pro        { @apply badge bg-indigo-100 text-indigo-dark; }
+  .plan-unlimited  { @apply badge bg-emerald-50 text-emerald; }
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }

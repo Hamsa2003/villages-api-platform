@@ -1,0 +1,25 @@
+{
+  "name": "village-api-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "All India Villages API — Complete SaaS Platform",
+  "scripts": {
+    "install:all":    "npm i --prefix backend && npm i --prefix frontend-admin && npm i --prefix frontend-b2b && npm i --prefix demo-client",
+    "dev:backend":    "npm run dev --prefix backend",
+    "dev:admin":      "npm run dev --prefix frontend-admin",
+    "dev:b2b":        "npm run dev --prefix frontend-b2b",
+    "dev:demo":       "npm run dev --prefix demo-client",
+    "dev":            "concurrently \"npm run dev:backend\" \"npm run dev:admin\" \"npm run dev:b2b\" \"npm run dev:demo\"",
+    "build:admin":    "npm run build --prefix frontend-admin",
+    "build:b2b":      "npm run build --prefix frontend-b2b",
+    "build:demo":     "npm run build --prefix demo-client",
+    "prisma:generate":"npm run prisma:generate --prefix backend",
+    "prisma:push":    "npm run prisma:push --prefix backend",
+    "prisma:migrate": "npm run prisma:migrate --prefix backend",
+    "prisma:studio":  "npm run prisma:studio --prefix backend",
+    "import:data":    "cd data-import && python import.py"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

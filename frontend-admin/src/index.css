@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+  }
+  * { @apply box-border; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-ink-100 shadow-sm;
+  }
+  .btn-primary {
+    @apply bg-brand text-white px-4 py-2 rounded-xl font-medium hover:bg-brand-dark transition-colors text-sm;
+  }
+  .btn-secondary {
+    @apply bg-ink-50 text-ink-800 px-4 py-2 rounded-xl font-medium hover:bg-ink-100 transition-colors text-sm border border-ink-200;
+  }
+  .btn-danger {
+    @apply bg-accent-red/10 text-accent-red px-4 py-2 rounded-xl font-medium hover:bg-accent-red/20 transition-colors text-sm;
+  }
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all text-sm;
+  }
+  .badge-active     { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-green/10 text-accent-green; }
+  .badge-pending    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-amber/10 text-accent-amber; }
+  .badge-suspended  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-red/10 text-accent-red; }
+  .badge-rejected   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ink-200 text-ink-600; }
+  .badge-free       { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-ink-100 text-ink-600; }
+  .badge-premium    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-blue/10 text-accent-blue; }
+  .badge-pro        { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand; }
+  .badge-unlimited  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-green/10 text-accent-green; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C8C8D4; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #8888A0; }

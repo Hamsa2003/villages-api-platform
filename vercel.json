@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "buildCommand": "npm install --prefix backend && npm run prisma:generate --prefix backend",
+  "outputDirectory": "backend",
+  "functions": {
+    "backend/src/index.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    { "src": "/auth/(.*)",       "dest": "/backend/src/index.js" },
+    { "src": "/v1/(.*)",         "dest": "/backend/src/index.js" },
+    { "src": "/api/(.*)",        "dest": "/backend/src/index.js" },
+    { "src": "/health",          "dest": "/backend/src/index.js" }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}

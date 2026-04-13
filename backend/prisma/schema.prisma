@@ -1,0 +1,152 @@
+// This is your Prisma schema file
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Country {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  code      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  states    State[]
+}
+
+model State {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  name      String
+  countryId Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  country   Country  @relation(fields: [countryId], references: [id])
+  districts District[]
+  userAccess UserStateAccess[]
+
+  @@index([countryId])
+}
+
+model District {
+  id           Int          @id @default(autoincrement())
+  code         String
+  name         String
+  stateId      Int
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  state        State        @relation(fields: [stateId], references: [id])
+  subDistricts SubDistrict[]
+
+  @@unique([code, stateId])
+  @@index([stateId])
+}
+
+model SubDistrict {
+  id         Int       @id @default(autoincrement())
+  code       String
+  name       String
+  districtId Int
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  district   District  @relation(fields: [districtId], references: [id])
+  villages   Village[]
+
+  @@unique([code, districtId])
+  @@index([districtId])
+}
+
+model Village {
+  id            Int         @id @default(autoincrement())
+  code          String      @unique
+  name          String
+  subDistrictId Int
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  subDistrict   SubDistrict @relation(fields: [subDistrictId], references: [id])
+
+  @@index([subDistrictId])
+  @@index([name])
+}
+
+enum UserStatus {
+  PENDING_APPROVAL
+  ACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+enum PlanType {
+  FREE
+  PREMIUM
+  PRO
+  UNLIMITED
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  email        String     @unique
+  passwordHash String
+  businessName String
+  gstNumber    String?
+  phone        String
+  status       UserStatus @default(PENDING_APPROVAL)
+  planType     PlanType   @default(FREE)
+  isAdmin      Boolean    @default(false)
+  notes        String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  apiKeys      ApiKey[]
+  apiLogs      ApiLog[]
+  stateAccess  UserStateAccess[]
+}
+
+model UserStateAccess {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  stateId   Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  state     State    @relation(fields: [stateId], references: [id])
+
+  @@unique([userId, stateId])
+}
+
+model ApiKey {
+  id         Int       @id @default(autoincrement())
+  name       String
+  key        String    @unique
+  secretHash String
+  userId     Int
+  isActive   Boolean   @default(true)
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apiLogs    ApiLog[]
+
+  @@index([key])
+}
+
+model ApiLog {
+  id           Int      @id @default(autoincrement())
+  apiKeyId     Int
+  userId       Int
+  endpoint     String
+  method       String
+  statusCode   Int
+  responseTime Int
+  ipAddress    String
+  userAgent    String?
+  createdAt    DateTime @default(now())
+  apiKey       ApiKey   @relation(fields: [apiKeyId], references: [id])
+  user         User     @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([apiKeyId])
+}
